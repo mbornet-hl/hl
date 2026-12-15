@@ -2,12 +2,14 @@
 #	Makefile
 #	~~~~~~~~
 #
-#	@(#)	[MB] cr_Makefile	Version 1.8 du 26/05/07 - 
+#	@(#)	[MB] cr_Makefile	Version 1.9 du 26/12/15 - 
 #
 
 AIX_CC		= gxlc
 # CFLAGS		= -pg -g
 # CFLAGS		= -O2
+CFLAGS		= -O2 -D_FORTIFY_SOURCE=3 -fstack-protector-strong \
+        		  -fPIE -pie -Wl,-z,relro,-z,now
 CC			= gcc
 
 all			: hl hl_which
